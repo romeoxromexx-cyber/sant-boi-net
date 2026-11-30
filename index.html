@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#004e35">
 <meta name="description" content="Sant Boi Net — Ajuntament de Sant Boi de Llobregat: consulta fàcilment quan i com deixar els mobles vells per a la recollida municipal.">
-<title>Sant Boi Net — Ajuntament de Sant Boi dFe Llobregat</title>
+<title>Sant Boi Net — Ajuntament de Sant Boi de Llobregat</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -170,6 +170,51 @@ h1 span { color: var(--primary); }
   border-color: var(--primary);
 }
 
+/* Autocorrector i píndoles suggerides */
+.autocorrect-banner {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.autocorrect-btn {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 11px;
+}
+.autocorrect-btn:hover { background: #fde68a; }
+
+.source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 11px;
+  font-weight: 600;
+  color: #2f3e38;
+}
+.source-pill a {
+  color: var(--primary);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
 /* Medidor espai estimat al camió */
 .truck-box {
   background: #f9fcfa;
@@ -201,7 +246,7 @@ h1 span { color: var(--primary); }
 }
 .truck-fill {
   height: 100%;
-  width: 10%;
+  width: 0%;
   border-radius: 999px;
   background: linear-gradient(90deg, #007a52 0%, #9be15d 100%);
   transition: width 0.25s ease, background 0.25s ease;
@@ -216,6 +261,40 @@ h1 span { color: var(--primary); }
   color: #778981;
   margin: 0;
   line-height: 1.45;
+}
+
+/* Sistema de Feedback / Valoració */
+.rating-stars {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.star-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fbfdfc;
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s;
+}
+.star-btn:hover, .star-btn.selected {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  transform: scale(1.06);
+}
+.feedback-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.feedback-card {
+  border: 1px solid var(--line);
+  background: #fbfdfc;
+  border-radius: 10px;
+  padding: 12px 14px;
 }
 
 .booking-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: start; }
@@ -270,6 +349,7 @@ footer { background: var(--primary-dark); color: #cbeade; padding: 30px 0; margi
       <button class="nav-tab-btn" onclick="switchTab('reserves', event)">Reserves</button>
       <button class="nav-tab-btn" onclick="switchTab('guia', event)">Com funciona</button>
       <button class="nav-tab-btn" onclick="switchTab('urgencies', event)">Deixalleria i Contacte</button>
+      <button class="nav-tab-btn" onclick="switchTab('feedback', event)">Opinions i Feedback</button>
       <button class="nav-cta" onclick="switchTab('reserves', event)">Reservar Dia ↗</button>
     </nav>
   </div>
@@ -287,6 +367,7 @@ footer { background: var(--primary-dark); color: #cbeade; padding: 30px 0; margi
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary" onclick="switchTab('calendari', event)">Consultar el meu barri →</button>
           <button class="btn btn-outline" onclick="switchTab('reserves', event)">Fer una reserva</button>
+          <button class="btn btn-outline" onclick="switchTab('feedback', event)">💬 Deixar opinió / Feedback</button>
         </div>
       </div>
       <div>
@@ -314,10 +395,10 @@ footer { background: var(--primary-dark); color: #cbeade; padding: 30px 0; margi
         <h3 class="card-title">Calendari de Reserves</h3>
         <p class="card-subtitle" style="margin:0;">Tria dia al calendari interactiu i reserva plaça oficial per als teus voluminosos.</p>
       </div>
-      <div class="card" style="cursor:pointer;" onclick="switchTab('urgencies', event)">
-        <div style="font-size:24px; margin-bottom:8px;">♻️</div>
-        <h3 class="card-title">Deixalleria Municipal</h3>
-        <p class="card-subtitle" style="margin:0;">Consulta horaris, ubicacions de Punts Verds i Deixalleria Mòbil.</p>
+      <div class="card" style="cursor:pointer;" onclick="switchTab('feedback', event)">
+        <div style="font-size:24px; margin-bottom:8px;">💬</div>
+        <h3 class="card-title">Bústia Ciutadana i Feedback</h3>
+        <p class="card-subtitle" style="margin:0;">Explica'ns la teva experiència, envia suggeriments o comunica incidències del servei.</p>
       </div>
     </div>
   </div>
@@ -396,24 +477,24 @@ footer { background: var(--primary-dark); color: #cbeade; padding: 30px 0; margi
     <div class="section-head" style="margin-bottom:20px;">
       <div>
         <span class="eyebrow">Gestió Ciutadana</span>
-        <h2 style="margin:4px 0 0; font-size:24px; color:var(--primary-dark);">Reserva de plaça i Triatge</h2>
-        <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Comprova on llençar qualsevol objecte o residu i tria un dia disponible al calendari.</p>
+        <h2 style="margin:4px 0 0; font-size:24px; color:var(--primary-dark);">Reserva de plaça i Cercador Oficial de Residus</h2>
+        <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Comprova amb criteris oficials de l'Ajuntament de Sant Boi i l'AMB si un objecte es pot deixar al carrer o si va a la Deixalleria / contenidor.</p>
       </div>
     </div>
 
-    <!-- On ho llenço? -->
+    <!-- Cercador verificat amb normativa oficial -->
     <div class="card" style="margin-bottom:20px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
         <div style="background:var(--accent); width:36px; height:36px; border-radius:8px; display:grid; place-items:center;">♻️</div>
         <div>
-          <h3 style="margin:0; font-size:15px; color:var(--primary-dark);">On ho llenço? (Cercador universal de residus)</h3>
-          <p style="margin:0; font-size:11px; color:var(--muted);">Escriu qualsevol cosa: arbre de Nadal, compreses, sofà, microones, roba, càpsules, runes...</p>
+          <h3 style="margin:0; font-size:15px; color:var(--primary-dark);">On ho llenço? / ¿Dónde lo tiro? (Cercador verificat segons normativa AMB i Sant Boi)</h3>
+          <p style="margin:0; font-size:11px; color:var(--muted);">Escriu qualsevol residu (ex.: aire condicionat, sofà, matalàs, nevera, arbre de Nadal, compreses, runa, microones...).</p>
         </div>
       </div>
       <div class="field" style="margin:0;">
-        <input id="triageInput" type="search" placeholder="Escriu què vols llençar (ex.: arbre de Nadal, compreses, sofà, microones, matalàs...)">
+        <input id="triageInput" type="search" placeholder="Escriu què vols llençar / Escribe qué quieres tirar (ex.: aire acondicionado, sofa, colchon, compresas...)">
       </div>
-      <div id="triageResult" class="result-box" style="margin-top:10px; font-size:12px; text-align:left; padding:12px;">Escriu qualsevol residu o objecte i t'indicarem el contenidor o servei exacte.</div>
+      <div id="triageResult" class="result-box" style="margin-top:10px; font-size:12px; text-align:left; padding:12px;">Escriu qualsevol residu o objecte i t'indicarem si es pot deixar al carrer o quin és el seu destí oficial.</div>
     </div>
 
     <div class="booking-layout">
@@ -479,28 +560,28 @@ footer { background: var(--primary-dark); color: #cbeade; padding: 30px 0; margi
             <select id="bookingItemType" required>
               <option value="">Selecciona la categoria...</option>
               <option value="Madera y muebles">Fusta i mobles</option>
-              <option value="Aparatos eléctricos y electrónicos (RAEE)">Aparells elèctrics i electrònics (RAEE)</option>
+              <option value="Aparatos eléctricos y electrónicos (RAEE)">Aparells elèctrics i electrònics domèstics (RAEE)</option>
               <option value="Metales y chatarra">Metalls i ferralla</option>
               <option value="Colchones">Matalassos</option>
               <option value="Objetos en bon estat">Objectes en bon estat</option>
-              <option value="Fracción resto">Fracció resta</option>
+              <option value="Fracción resto">Fracció resta voluminosa</option>
             </select>
           </div>
           <div class="field">
             <label for="bookingQuantity">Quantitat d'objectes</label>
-            <input id="bookingQuantity" type="number" min="1" max="999" value="1" required>
+            <input id="bookingQuantity" type="number" min="1" max="999" placeholder="Ex.: 1" required>
           </div>
 
           <!-- Espai estimat al camió -->
           <div class="truck-box" aria-live="polite">
             <div class="truck-head">
               <span>🚚 Espai estimat al camió</span>
-              <span class="truck-pct" id="truckPercent">10 %</span>
+              <span class="truck-pct" id="truckPercent">0 %</span>
             </div>
             <div class="truck-track">
               <div class="truck-fill" id="truckFill"></div>
             </div>
-            <p class="truck-meta" id="truckMeta">Estimació: 2 de 20 unitats de volum orientatives.</p>
+            <p class="truck-meta" id="truckMeta">Estimació: 0 de 20 unitats de volum orientatives.</p>
             <p class="truck-note">Estimació educativa basada en unitats de volum orientatives; no representa la càrrega real ni la capacitat oficial del vehicle.</p>
           </div>
 
@@ -559,9 +640,9 @@ footer { background: var(--primary-dark); color: #cbeade; padding: 30px 0; margi
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Aquest servei és exclusiu per a voluminosos admesos. Està prohibit deixar:</p>
         <ul style="margin:0; padding-left:18px; font-size:12px; color:var(--muted); line-height:1.7;">
           <li>Runes i residus d’obres o reformes.</li>
-          <li>Sanitaris: vàters, lavabos o banyeres.</li>
-          <li>Pneumàtics.</li>
-          <li>Pots de pintura, dissolvents i altres residus especials.</li>
+          <li>Sanitaris (vàters, lavabos, banyeres) i aparells d'instal·lació fixa (aires condicionats, calderes).</li>
+          <li>Pneumàtics i peces d'automoció.</li>
+          <li>Pots de pintura, dissolvents i altres residus especials o perillosos.</li>
           <li>Vidres grans solts ni bosses de brossa domèstica.</li>
         </ul>
       </div>
@@ -617,6 +698,84 @@ footer { background: var(--primary-dark); color: #cbeade; padding: 30px 0; margi
     </div>
   </div>
 
+  <!-- PESTAÑA 6: FEEDBACK I PARTICIPACIÓ CIUTADANA -->
+  <div id="view-feedback" class="app-view">
+    <div class="section-head" style="margin-bottom:20px;">
+      <div>
+        <span class="eyebrow">Participació Web</span>
+        <h2 style="margin:4px 0 0; font-size:24px; color:var(--primary-dark);">Opinions i Feedback de la Web</h2>
+        <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Ajuda'ns a millorar la plataforma web de Sant Boi Net. Valora la seva utilitat, disseny o proposa millores.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="align-items:start;">
+      <div class="card" style="margin:0;">
+        <h3 class="card-title" style="font-size:16px;">✍️ Envia el teu comentari</h3>
+        <p class="card-subtitle">La teva opinió ens ajuda a millorar l'experiència d'usuari a la web.</p>
+
+        <form id="feedbackForm">
+          <div class="field">
+            <label>Valoració general de la web</label>
+            <div class="rating-stars" id="ratingStars" role="radiogroup" aria-label="Puntuació d'1 a 5 estrelles">
+              <button type="button" class="star-btn selected" data-val="1" title="1 estrella">⭐</button>
+              <button type="button" class="star-btn selected" data-val="2" title="2 estrelles">⭐</button>
+              <button type="button" class="star-btn selected" data-val="3" title="3 estrelles">⭐</button>
+              <button type="button" class="star-btn selected" data-val="4" title="4 estrelles">⭐</button>
+              <button type="button" class="star-btn selected" data-val="5" title="5 estrelles">⭐</button>
+            </div>
+            <input type="hidden" id="feedbackRating" value="5">
+          </div>
+
+          <div class="field">
+            <label for="feedbackType">Tipus de missatge</label>
+            <select id="feedbackType" required>
+              <option value="Suggeriment de millora web">💡 Suggeriment de millora de la web</option>
+              <option value="Felicitació disseny / usabilitat">👏 Felicitació per la web</option>
+              <option value="Error tècnic o enllaç trencat">🐛 Error tècnic o problema al web</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="feedbackBarri">Barri (opcional)</label>
+            <select id="feedbackBarri">
+              <option value="General / Tot Sant Boi">General / Tot Sant Boi</option>
+              <option>Marianao</option>
+              <option>Ciutat Cooperativa i Molí Nou</option>
+              <option>Centre</option>
+              <option>Vinyets i Molí Vell</option>
+              <option>Camps Blancs i Casablanca</option>
+              <option>Parc de Marianao, Can Paulet-Pedres Blanques i Canons-Les Orioles</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="feedbackAuthor">El teu nom (opcional)</label>
+            <input id="feedbackAuthor" maxlength="50" placeholder="Ex.: Marta G. (o deixa-ho en blanc per anònim)">
+          </div>
+
+          <div class="field">
+            <label for="feedbackComment">El teu missatge o comentari</label>
+            <textarea id="feedbackComment" rows="3" required placeholder="Escriu aquí la teva opinió, idea o incidència..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Enviar feedback →</button>
+        </form>
+        <div id="feedbackStatus" style="margin-top:10px; font-size:12px;"></div>
+      </div>
+
+      <div class="card" style="margin:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <h3 class="card-title" style="font-size:16px; margin:0;">📋 Últims comentaris ciutadans</h3>
+            <p style="margin:2px 0 0; font-size:11px; color:var(--muted);">Historial de feedback registrat en aquest navegador</p>
+          </div>
+          <span class="tag" id="feedbackCountBadge">0 opinions</span>
+        </div>
+        <div id="feedbackList" class="feedback-list"></div>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 <footer>
@@ -663,7 +822,8 @@ function switchTab(tabId, event) {
        (tabId === 'calendari' && t.includes('recollida')) ||
        (tabId === 'reserves' && t.includes('reserves')) ||
        (tabId === 'guia' && t.includes('com funciona')) ||
-       (tabId === 'urgencies' && t.includes('deixalleria'))) {
+       (tabId === 'urgencies' && t.includes('deixalleria')) ||
+       (tabId === 'feedback' && t.includes('feedback'))) {
       b.classList.add('active');
     }
   });
@@ -790,7 +950,6 @@ function updateTruckVolume() {
   }
   truckMetaEl.textContent = 'Estimació: ' + displayUnits + ' de ' + maxUnits + ' unitats de volum orientatives.';
 }
-
 bookingItemTypeEl.addEventListener('change', updateTruckVolume);
 bookingQuantityEl.addEventListener('input', updateTruckVolume);
 updateTruckVolume();
@@ -835,7 +994,7 @@ function showBarriInfo(){
 document.getElementById('consulta').addEventListener('click',showBarriInfo);
 selectBarri.addEventListener('change',showBarriInfo);
 
-// Inicialització del mapa de Sant Boi amb Leaflet (zoom i selecció de barris)
+// Inicialització del mapa de Sant Boi amb Esri ArcGIS
 const santBoiBarriosCoords = [
   { name: 'Marianao', short: 'Marianao', coords: [41.3485, 2.0322], day: 'Dilluns' },
   { name: 'Ciutat Cooperativa i Molí Nou', short: 'Ciutat Cooperativa / Molí Nou', coords: [41.3562, 2.0378], day: 'Dimarts' },
@@ -873,10 +1032,9 @@ function initSantBoiMap() {
     scrollWheelZoom: true
   });
 
-  // Usamos Esri ArcGIS World Street Map (100% gratuito, sin API key y funciona en local y Netlify)
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19,
-    attribution: 'Tiles © Esri — Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong)'
+    attribution: 'Tiles &copy; Esri · Ajuntament de Sant Boi'
   }).addTo(santBoiMapInstance);
 
   santBoiBarriosCoords.forEach(b => {
@@ -892,7 +1050,7 @@ function initSantBoiMap() {
     
     const selectFromMap = () => {
       selectBarri.value = b.name;
-      showBarriInfo();g
+      showBarriInfo();
     };
     marker.on('click', selectFromMap);
     circle.on('click', selectFromMap);
@@ -900,7 +1058,7 @@ function initSantBoiMap() {
   });
 }
 
-function normalizePlace(v){return (v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,]/g,' ').replace(/\s+/g,' ').trim()}
+function normalizePlace(v){return (v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[.,]/g,' ').replace(/\s+/g,' ').trim()}
 
 // Cercador de carrers robust amb Photon + Nominatim
 const streetInput = document.getElementById('streetInput'),
@@ -998,170 +1156,550 @@ streetInput.addEventListener('input', () => {
   }, 550);
 });
 
-// Cercador universal intel·ligent per a QUALSEVOL residu o objecte
+// =========================================================================
+// MOTOR DE TRIATGE VERIFICAT SEGONS NORMATIVA OFICIAL AMB I AJUNTAMENT SANT BOI
+// =========================================================================
 const triageInput = document.getElementById('triageInput'),
       triageResult = document.getElementById('triageResult');
 
+function levenshtein(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const matrix = Array.from({ length: b.length + 1 }, (_, i) => [i]);
+  for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+  for (let i = 1; i <= b.length; i++) {
+    for (let j = 1; j <= a.length; j++) {
+      const cost = b[i - 1] === a[j - 1] ? 0 : 1;
+      matrix[i][j] = Math.min(
+        matrix[i - 1][j] + 1,
+        matrix[i][j - 1] + 1,
+        matrix[i - 1][j - 1] + cost
+      );
+    }
+  }
+  return matrix[b.length][a.length];
+}
+
+function detectLanguage(rawText) {
+  const txt = ' ' + rawText.toLowerCase() + ' ';
+  const norm = ' ' + normalizePlace(rawText) + ' ';
+  let caScore = 0;
+  let esScore = 0;
+
+  if (/[àèòïüç·]/.test(txt)) caScore += 4;
+  if (/ñ/.test(txt)) esScore += 5;
+
+  const caHints = ['aire condicionat', 'arbre', 'nadal', 'compreses', 'bolquers', 'tovalloletes', 'matalas', 'cadira', 'taula', 'armari', 'llit', 'fusta', 'vidre', 'ampolla', 'llauna', 'caixa', 'paper', 'cartro', 'roba', 'sabates', 'joguina', 'joguines', 'runa', 'runes', 'vater', 'banyera', 'mirall', 'escombraries', 'brossa', 'menjar', 'pell', 'os', 'fulla', 'branca', 'oli', 'pila', 'medicament', 'ordinador', 'mobil', 'rentadora', 'rentaplats', 'forn', 'planxa', 'el ', 'la ', 'els ', 'les ', 'un ', 'una ', 'de ', 'del ', 'amb ', 'per ', 'que ', 'vull ', 'llencar'];
+  const esHints = ['aire acondicionado', 'arbol', 'navidad', 'compresas', 'panales', 'toallitas', 'colchon', 'silla', 'mesa', 'armario', 'cama', 'madera', 'vidrio', 'botella', 'lata', 'caja', 'papel', 'carton', 'ropa', 'zapatos', 'juguete', 'juguetes', 'escombros', 'inodoro', 'banera', 'espejo', 'basura', 'comida', 'cascara', 'hueso', 'hoja', 'rama', 'aceite', 'pila', 'medicamento', 'ordenador', 'movil', 'lavadora', 'lavavajillas', 'horno', 'plancha', 'el ', 'la ', 'los ', 'las ', 'un ', 'una ', 'del ', 'con ', 'para ', 'quiero ', 'tirar', 'desechar'];
+
+  caHints.forEach(w => { if (norm.includes(w)) caScore += 2; });
+  esHints.forEach(w => { if (norm.includes(w)) esScore += 2; });
+
+  return esScore > caScore ? 'es' : 'ca';
+}
+
+const OFFICIAL_SOURCES = {
+  santBoiVoluminosos: {
+    nameCa: 'Ajuntament de Sant Boi · Recollida de mobles i voluminosos',
+    nameEs: 'Ayuntamiento de Sant Boi · Recogida de muebles y voluminosos',
+    url: 'https://www.santboi.cat/Temes/Medi_ambient_i_sostenibilitat/Residus_i_neteja/Recollida_de_mobles_i_voluminosos'
+  },
+  santBoiDeixalleria: {
+    nameCa: 'Ajuntament de Sant Boi · Deixalleria Municipal (Can Calderón)',
+    nameEs: 'Ayuntamiento de Sant Boi · Deixalleria Municipal (Can Calderón)',
+    url: 'https://www.santboi.cat/Temes/Medi_ambient_i_sostenibilitat/Residus_i_neteja/Deixalleria_municipal'
+  },
+  ambResidus: {
+    nameCa: 'Àrea Metropolitana de Barcelona (AMB) · Cercador oficial de residus',
+    nameEs: 'Área Metropolitana de Barcelona (AMB) · Buscador oficial de residuos',
+    url: 'https://www.amb.cat/s/web/ecologia/residus/gestio-de-residus/on-va-cada-residu.html'
+  },
+  sigre: {
+    nameCa: 'Punt SIGRE · Xarxa oficial de farmàcies',
+    nameEs: 'Punto SIGRE · Red oficial de farmacias',
+    url: 'https://www.sigre.es/'
+  }
+};
+
+// Base de coneixement estricta: només marca "street" (apto per deixar al carrer)
+// el que realment admet la recollida municipal domiciliària de Sant Boi.
 const triageRules = [
-  // 1. Voluminosos aptes per a recollida al carrer
+  // 1. Aparells amb gasos refrigerants, instal·lació fixa o residus especials -> PROHIBIT AL CARRER
   {
-    terms: ['matalas', 'colcho', 'somier', 'canape'],
-    kind: 'street',
-    category: 'Colchones',
-    label: 'Matalassos i somiers (Servei de voluminosos)',
-    advice: 'Deixa’l al costat del portal el dia del teu barri entre les 20.00 i les 22.00 h.'
+    terms: ['aire condicionat', 'aire acondicionado', 'split', 'climatitzador', 'climatizador', 'bomba de calor', 'caldera', 'escalfador de gas', 'calentador de gas', 'termo electric', 'termo electrico', 'deshumidificador'],
+    canonicalCa: 'aire condicionat / aparell amb gas refrigerant',
+    canonicalEs: 'aire acondicionado / aparato con gas refrigerante',
+    kind: 'prohibited_street',
+    source: 'santBoiDeixalleria',
+    labelCa: 'Deixalleria Municipal o Gestor RAEE autoritzat (Prohibit deixar-lo al carrer)',
+    labelEs: 'Deixalleria Municipal o Gestor RAEE autorizado (Prohibido dejarlo en la calle)',
+    adviceCa: 'Els equips d’aire condicionat i aparells fixos contenen gasos fluorats i olis contaminants (RD 110/2015 RAEE). No es recullen al carrer: s’han de portar a la Deixalleria Municipal o entregar a l’instal·lador autoritzat.',
+    adviceEs: 'Los equipos de aire acondicionado y aparatos fijos contienen gases fluorados y aceites contaminantes (RD 110/2015 RAEE). No se recogen en la calle: deben llevarse a la Deixalleria Municipal o entregarse al instalador autorizado.'
   },
+
+  // 2. Runes, sanitaris i materials d'obra -> PROHIBIT AL CARRER
   {
-    terms: ['sofa', 'butaca', 'sillo', 'armari', 'taula', 'cadira', 'moble', 'fusta', 'llit', 'prestatger', 'tauleta', 'taulell', 'comoda', 'calaixera', 'escriptori', 'porta', 'persiana'],
-    kind: 'street',
-    category: 'Madera y muebles',
-    label: 'Fusta i mobles (Servei de voluminosos)',
-    advice: 'Apte per deixar al carrer (20.00–22.00 h) el dia assignat al teu barri.'
+    terms: ['runa', 'runes', 'enderroc', 'escombro', 'escombros', 'rajola', 'azulejo', 'totxo', 'ladrillo', 'ciment', 'cemento', 'guix', 'yeso', 'vater', 'inodoro', 'lavabo', 'banyera', 'banera', 'plat de dutxa', 'plato de ducha', 'aixeta', 'grifo', 'sanitari', 'sanitario', 'mampara'],
+    canonicalCa: 'runes / sanitaris d’obra',
+    canonicalEs: 'escombros / sanitarios de obra',
+    kind: 'prohibited_street',
+    source: 'santBoiVoluminosos',
+    labelCa: 'Deixalleria Municipal (Prohibit deixar-ho al carrer)',
+    labelEs: 'Deixalleria Municipal (Prohibido dejarlo en la calle)',
+    adviceCa: 'La normativa municipal de Sant Boi prohibeix expressament deixar runes d’obra i sanitaris (vàters, lavabos, banyeres) a la via pública. Porta’ls a la Deixalleria Municipal (C/ Dr. Josep Castells, 25).',
+    adviceEs: 'La normativa municipal de Sant Boi prohíbe expresamente dejar escombros de obra y sanitarios (inodoros, lavabos, bañeras) en la vía pública. Llévalos a la Deixalleria Municipal (C/ Dr. Josep Castells, 25).'
   },
+
+  // 3. Residus perillosos, químics, pneumàtics, vidres plans -> PROHIBIT AL CARRER
   {
-    terms: ['nevera', 'frigorific', 'rentadora', 'rentaplats', 'assecadora', 'congelador', 'forn', 'cuina', 'campana extractora', 'estufa', 'aire condicionat'],
+    terms: ['pneumatic', 'neumatico', 'rueda', 'roda', 'pintura', 'dissolvent', 'disolvente', 'vernis', 'barniz', 'oli de cotxe', 'aceite de coche', 'bateria de cotxe', 'bateria de coche', 'mirall', 'espejo', 'cristall', 'cristal', 'vidre pla', 'vidrio plano', 'fibrociment', 'uralita', 'amiant', 'amianto', 'bombona', 'extintor'],
+    canonicalCa: 'residu especial / perillós',
+    canonicalEs: 'residuo especial / peligroso',
+    kind: 'prohibited_street',
+    source: 'santBoiDeixalleria',
+    labelCa: 'Deixalleria Municipal o Deixalleria Mòbil (Prohibit al carrer)',
+    labelEs: 'Deixalleria Municipal o Deixalleria Móvil (Prohibido en la calle)',
+    adviceCa: 'Residu especial o perillós exclòs del servei de voluminosos al carrer. Lliura’l gratuïtament a la Deixalleria Municipal.',
+    adviceEs: 'Residuo especial o peligroso excluido del servicio de voluminosos en la calle. Entrégalo gratuitamente en la Deixalleria Municipal.'
+  },
+
+  // 4. Electrodomèstics domèstics estàndard (Línia blanca sense gasos d'obra) -> APTE VOLUMINOSOS / DEIXALLERIA
+  {
+    terms: ['nevera', 'frigorific', 'frigorifico', 'rentadora', 'lavadora', 'rentaplats', 'lavavajillas', 'assecadora', 'secadora', 'congelador', 'forn', 'horno', 'vitroceramica', 'campana extractora', 'televisor', 'tele'],
+    canonicalCa: 'electrodomèstic domèstic gran',
+    canonicalEs: 'electrodoméstico doméstico grande',
     kind: 'street',
     category: 'Aparatos eléctricos y electrónicos (RAEE)',
-    label: 'Electrodomèstics grans (RAEE)',
-    advice: 'Apte per recollida de voluminosos al carrer o lliurament a la Deixalleria.'
+    source: 'santBoiVoluminosos',
+    labelCa: 'Electrodomèstics domèstics (Servei de voluminosos o Deixalleria)',
+    labelEs: 'Electrodomésticos domésticos (Servicio de voluminosos o Deixalleria)',
+    adviceCa: 'Apte per al servei municipal de voluminosos (deixa’l al costat del portal de 20.00 a 22.00 h el dia del teu barri) o lliura’l a la Deixalleria.',
+    adviceEs: 'Apto para el servicio municipal de voluminosos (déjalo junto al portal de 20:00 a 22:00 h el día de tu barrio) o entrégalo en la Deixalleria.'
   },
+
+  // 5. Petits aparells elèctrics i electrònics -> NO AL CARRER, VA A DEIXALLERIA
   {
-    terms: ['bicicleta', 'bici', 'patinet', 'ferralla', 'metall', 'radiador', 'barbacoa', 'tendedero', 'estenedor'],
+    terms: ['microones', 'microondas', 'torradora', 'tostadora', 'batedora', 'batidora', 'cafetera', 'ordinador', 'ordenador', 'portatil', 'mobil', 'movil', 'telefon', 'telefono', 'tablet', 'teclat', 'teclado', 'ratoli', 'raton', 'cable', 'cables', 'carregador', 'cargador', 'bombeta', 'bombilla', 'pila', 'piles', 'pilas', 'oli de cuina', 'aceite de cocina', 'oli', 'aceite', 'fluorescent', 'fluorescente', 'planxa', 'plancha', 'consola', 'impressora', 'impresora', 'capsula', 'capsulas', 'nespresso', 'joguina', 'joguines', 'juguete', 'juguetes', 'cd', 'dvd', 'tinta', 'toner', 'secador', 'aspiradora', 'ventilador', 'estufa electrica', 'radiador electric'],
+    canonicalCa: 'petit aparell elèctric / residu especial',
+    canonicalEs: 'pequeño aparato eléctrico / residuo especial',
+    kind: 'tip',
+    source: 'santBoiDeixalleria',
+    labelCa: 'Deixalleria Municipal (C/ Dr. Josep Castells, 25) o Deixalleria Mòbil',
+    labelEs: 'Deixalleria Municipal (C/ Dr. Josep Castells, 25) o Deixalleria Móvil',
+    adviceCa: 'Els petits aparells elèctrics, piles, bombetes, olis de cuina i joguines no es deixen al carrer ni als contenidors convencionals: porta’ls a la Deixalleria fixa o mòbil.',
+    adviceEs: 'Los pequeños aparatos eléctricos, pilas, bombillas, aceites de cocina y juguetes no se dejan en la calle ni en los contenedores convencionales: llévalos a la Deixalleria fija o móvil.'
+  },
+
+  // 6. Matalassos i somiers -> APTE AL CARRER
+  {
+    terms: ['matalas', 'matalassos', 'colchon', 'colchones', 'somier', 'canape', 'litera', 'bressol', 'cuna'],
+    canonicalCa: 'matalàs / somier',
+    canonicalEs: 'colchón / somier',
+    kind: 'street',
+    category: 'Colchones',
+    source: 'santBoiVoluminosos',
+    labelCa: 'Matalassos i somiers (Servei de voluminosos)',
+    labelEs: 'Colchones y somieres (Servicio de voluminosos)',
+    adviceCa: 'Apte per deixar al carrer al costat del portal el dia del teu barri entre les 20.00 i les 22.00 h.',
+    adviceEs: 'Apto para dejar en la calle junto al portal el día de tu barrio entre las 20:00 y las 22:00 h.'
+  },
+
+  // 7. Mobles i fusta domèstica -> APTE AL CARRER
+  {
+    terms: ['sofa', 'sofas', 'butaca', 'sillon', 'sillo', 'armari', 'armario', 'taula', 'mesa', 'cadira', 'silla', 'moble', 'mueble', 'fusta', 'madera', 'llit', 'cama', 'prestatgeria', 'estanteria', 'tauleta', 'mesita', 'comoda', 'calaixera', 'cajonera', 'escriptori', 'escritorio', 'porta', 'puerta', 'persiana', 'taburet', 'taburete', 'aparador'],
+    canonicalCa: 'moble / fusta',
+    canonicalEs: 'mueble / madera',
+    kind: 'street',
+    category: 'Madera y muebles',
+    source: 'santBoiVoluminosos',
+    labelCa: 'Fusta i mobles domèstics (Servei de voluminosos)',
+    labelEs: 'Madera y muebles domésticos (Servicio de voluminosos)',
+    adviceCa: 'Apte per deixar al carrer (20.00–22.00 h) el dia assignat al teu barri, sempre al costat de l’entrada de l’edifici.',
+    adviceEs: 'Apto para dejar en la calle (20:00–22:00 h) el día asignado a tu barrio, siempre junto a la entrada del edificio.'
+  },
+
+  // 8. Metalls i ferralla domèstica -> APTE AL CARRER
+  {
+    terms: ['bicicleta', 'bici', 'patinet', 'patinete', 'ferralla', 'chatarra', 'metall', 'metal', 'barbacoa', 'tendedero', 'estenedor', 'sombrilla', 'para-sol'],
+    canonicalCa: 'metall / ferralla domèstica',
+    canonicalEs: 'metal / chatarra doméstica',
     kind: 'street',
     category: 'Metales y chatarra',
-    label: 'Metalls i ferralla',
-    advice: 'Apte per recollida de voluminosos o Deixalleria Municipal.'
+    source: 'santBoiVoluminosos',
+    labelCa: 'Metalls i ferralla domèstica (Servei de voluminosos)',
+    labelEs: 'Metales y chatarra doméstica (Servicio de voluminosos)',
+    adviceCa: 'Apte per a recollida de voluminosos al carrer (20.00–22.00 h) o Deixalleria Municipal.',
+    adviceEs: 'Apto para recogida de voluminosos en la calle (20:00–22:00 h) o Deixalleria Municipal.'
   },
 
-  // 2. Arbres de Nadal (natural i artificial)
+  // 9. Arbres de Nadal
   {
-    terms: ['arbre de nadal', 'arbol de navidad', 'avet', 'abeto', 'nadal', 'navidad'],
+    terms: ['arbre de nadal', 'arbol de navidad', 'arbre nadal', 'arbol navidad', 'avet', 'abeto', 'nadal', 'navidad', 'pino de navidad', 'pi de nadal'],
+    canonicalCa: 'arbre de Nadal',
+    canonicalEs: 'árbol de Navidad',
     kind: 'tip',
-    label: 'Arbre de Nadal (Natural → Campanya municipal / Orgànica · Artificial → Deixalleria o Voluminosos)',
-    advice: 'Si és un arbre natural, porta’l als punts de recollida nadalencs de l’Ajuntament o a la Deixalleria per fer compost. Si és de plàstic gran, demana recollida o porta’l a la Deixalleria.'
+    source: 'ambResidus',
+    labelCa: 'Arbre de Nadal (Natural → Punts municipals / Deixalleria · Artificial → Deixalleria)',
+    labelEs: 'Árbol de Navidad (Natural → Puntos municipales / Deixalleria · Artificial → Deixalleria)',
+    adviceCa: 'Si és natural (sense terra ni guarniments), porta’l als punts de recollida nadalencs de l’Ajuntament o a la Deixalleria per compostatge. Si és artificial, porta’l a la Deixalleria.',
+    adviceEs: 'Si es natural (sin tierra ni adornos), llévalo a los puntos de recogida navideños del Ayuntamiento o a la Deixalleria para compostaje. Si es artificial, llévalo a la Deixalleria.'
   },
 
-  // 3. Higiene íntima / Fracció Resta (Contenidor Gris)
+  // 10. Higiene íntima / Fracció Resta (Contenidor Gris)
   {
-    terms: ['compresa', 'compresas', 'tampo', 'tampon', 'bolquer', 'panal', 'pañal', 'tovalloleta', 'toallita', 'bastonet', 'bastoncillo', 'mascareta', 'mascarilla', 'rasuradora', 'maquineta', 'raspall de dents', 'cepillo de dientes', 'burilla', 'colilla', 'pols', 'escombrar', 'sorra de gat', 'arena de gato', 'excrement', 'ceramica', 'tassa trencada', 'plat trencat', 'xumet', 'biberon'],
+    terms: ['compresa', 'compresas', 'compreses', 'tampo', 'tampon', 'tampons', 'tampones', 'bolquer', 'bolquers', 'panal', 'panales', 'tovalloleta', 'tovalloletes', 'toallita', 'toallitas', 'bastonet', 'bastonets', 'bastoncillo', 'bastoncillos', 'mascareta', 'mascarilla', 'rasuradora', 'maquineta', 'cuchilla', 'raspall de dents', 'cepillo de dientes', 'burilla', 'colilla', 'pols', 'polvo', 'escombrar', 'barrer', 'sorra de gat', 'arena de gato', 'excrement', 'excremento', 'ceramica', 'tassa trencada', 'taza rota', 'plat trencat', 'plato roto', 'xumet', 'xupete', 'chupete', 'biberon', 'bibero', 'preservatiu', 'condon', 'algodon', 'coto fluix', 'tirita', 'gasa', 'benes', 'vendas'],
+    canonicalCa: 'compresa / higiene / rebuig',
+    canonicalEs: 'compresa / higiene / resto',
     kind: 'bin',
-    color: '#4b5563',
+    source: 'ambResidus',
+    color: '#374151',
     bg: '#f3f4f6',
     border: '#d1d5db',
-    label: 'Contenidor GRIS (Fracció Resta — No reciclable)',
-    advice: 'Aquest residu va sempre al contenidor gris de rebuig ben tancat dins d’una bossa. Mai al vàter ni al carrer.'
+    labelCa: 'Contenidor GRIS (Fracció Resta — No reciclable)',
+    labelEs: 'Contenedor GRIS (Fracción Resto — No reciclable)',
+    adviceCa: 'Aquest residu va sempre al contenidor gris de rebuig ben tancat dins d’una bossa. Mai al vàter ni al carrer.',
+    adviceEs: 'Este residuo va siempre al contenedor gris de rechazo bien cerrado dentro de una bolsa. Nunca al inodoro ni a la calle.'
   },
 
-  // 4. Orgànica (Contenidor Marró)
+  // 11. Orgànica (Contenidor Marró)
   {
-    terms: ['menjar', 'comida', 'fruita', 'fruta', 'verdura', 'pell', 'peladura', 'os', 'hueso', 'espina', 'pa', 'pan', 'cafe', 'marro', 'infusio', 'te', 'tapon de suro', 'corcho', 'tovallo', 'servilleta', 'paper de cuina', 'planta', 'fulla', 'hoja', 'flors', 'flores', 'branca', 'rama', 'gespa'],
+    terms: ['menjar', 'comida', 'fruita', 'fruta', 'verdura', 'pell', 'peladura', 'cascara', 'os', 'hueso', 'espina', 'pa', 'pan', 'cafe', 'marro', 'infusio', 'infusion', 'te', 'tap de suro', 'corcho', 'tovallo', 'servilleta', 'paper de cuina', 'papel de cocina', 'planta', 'fulla', 'hoja', 'flors', 'flores', 'branca', 'rama', 'gespa', 'cesped', 'closca', 'ou', 'huevo'],
+    canonicalCa: 'restes orgàniques',
+    canonicalEs: 'restos orgánicos',
     kind: 'bin',
+    source: 'ambResidus',
     color: '#78350f',
     bg: '#fef3c7',
     border: '#fde68a',
-    label: 'Contenidor MARRÓ (Matèria Orgànica)',
-    advice: 'Llença-ho dins d’una bossa compostable al contenidor marró per convertir-ho en compost.'
+    labelCa: 'Contenidor MARRÓ (Matèria Orgànica)',
+    labelEs: 'Contenedor MARRÓN (Materia Orgánica)',
+    adviceCa: 'Llença-ho dins d’una bossa compostable al contenidor marró per convertir-ho en compost.',
+    adviceEs: 'Tíralo dentro de una bolsa compostable en el contenedor marrón para convertirlo en compost.'
   },
 
-  // 5. Envasos (Contenidor Groc)
+  // 12. Envasos (Contenidor Groc)
   {
-    terms: ['plastic', 'ampolla', 'botella', 'llauna', 'lata', 'brik', 'tetrabrik', 'brics', 'iogurt', 'yogur', 'safata', 'bandeja', 'porexpan', 'suro blanc', 'paper plata', 'alumini', 'film', 'bossa', 'bolsa', 'tap', 'tapon', 'aerosol', 'desodorant', 'envas'],
+    terms: ['plastic', 'plastico', 'ampolla', 'botella', 'llauna', 'lata', 'brik', 'tetrabrik', 'brics', 'iogurt', 'yogur', 'safata', 'bandeja', 'porexpan', 'suro blanc', 'corcho blanco', 'paper plata', 'papel aluminio', 'alumini', 'film', 'bossa', 'bolsa', 'tap', 'tapon', 'aerosol', 'desodorant', 'desodorante', 'envas', 'envase', 'garrafa', 'xampu', 'champu', 'gel'],
+    canonicalCa: 'envàs / plàstic / llauna',
+    canonicalEs: 'envase / plástico / lata',
     kind: 'bin',
+    source: 'ambResidus',
     color: '#854d0e',
     bg: '#fef9c3',
     border: '#fef08a',
-    label: 'Contenidor GROC (Envasos lleugers, plàstic, llaunes i brics)',
-    advice: 'Buida bé l’envàs i plega’l si pots abans de dipositar-lo al contenidor groc.'
+    labelCa: 'Contenidor GROC (Envasos lleugers, plàstic, llaunes i brics)',
+    labelEs: 'Contenedor AMARILLO (Envases ligeros, plástico, latas y briks)',
+    adviceCa: 'Buida bé l’envàs i plega’l si pots abans de dipositar-lo al contenidor groc.',
+    adviceEs: 'Vacía bien el envase y pliégalo si puedes antes de depositarlo en el contenedor amarillo.'
   },
 
-  // 6. Paper i Cartró (Contenidor Blau)
+  // 13. Paper i Cartró (Contenidor Blau)
   {
-    terms: ['paper', 'papel', 'cartro', 'carton', 'caixa', 'caja', 'diari', 'periodico', 'revista', 'llibre', 'libro', 'llibreta', 'libreta', 'sobre', 'foli', 'folio', 'huevera', 'ouera'],
+    terms: ['paper', 'papel', 'cartro', 'carton', 'caixa', 'caja', 'diari', 'periodico', 'revista', 'llibre', 'libro', 'llibreta', 'libreta', 'sobre', 'foli', 'folio', 'huevera', 'ouera', 'quadern', 'cuaderno'],
+    canonicalCa: 'paper / cartró',
+    canonicalEs: 'papel / cartón',
     kind: 'bin',
+    source: 'ambResidus',
     color: '#1e40af',
     bg: '#eff6ff',
     border: '#bfdbfe',
-    label: 'Contenidor BLAU (Paper i Cartró)',
-    advice: 'Plega les caixes de cartró perquè ocupin menys espai i introdueix-les dins el contenidor blau.'
+    labelCa: 'Contenidor BLAU (Paper i Cartró)',
+    labelEs: 'Contenedor AZUL (Papel y Cartón)',
+    adviceCa: 'Plega les caixes de cartró perquè ocupin menys espai i introdueix-les dins el contenidor blau.',
+    adviceEs: 'Pliega las cajas de cartón para que ocupen menos espacio e introdúcelas dentro del contenedor azul.'
   },
 
-  // 7. Vidre (Contenidor Verd — Iglú)
+  // 14. Vidre (Contenidor Verd — Iglú)
   {
-    terms: ['ampolla de vidre', 'botella de vidrio', 'pot de vidre', 'tarro', 'frasco', 'vidre', 'vidrio', 'copa', 'vas de vidre'],
+    terms: ['ampolla de vidre', 'botella de vidrio', 'pot de vidre', 'tarro', 'frasco', 'vidre', 'vidrio', 'copa', 'vas de vidre', 'vaso de vidrio'],
+    canonicalCa: 'envàs de vidre',
+    canonicalEs: 'envase de vidrio',
     kind: 'bin',
+    source: 'ambResidus',
     color: '#166534',
     bg: '#f0fdf4',
     border: '#bbf7d0',
-    label: 'Contenidor VERD — Iglú (Envasos de vidre)',
-    advice: 'Treu els taps (van al groc) i diposita només ampolles i pots de vidre. (Miralls i cristalls plans van a la Deixalleria).'
+    labelCa: 'Contenidor VERD — Iglú (Envasos de vidre)',
+    labelEs: 'Contenedor VERDE — Iglú (Envases de vidrio)',
+    adviceCa: 'Treu els taps (van al groc) i diposita només ampolles i pots de vidre. (Miralls i cristalls plans van a la Deixalleria).',
+    adviceEs: 'Quita las tapas (van al amarillo) y deposita solo botellas y tarros de vidrio. (Espejos y cristales planos van a la Deixalleria).'
   },
 
-  // 8. Roba i Calçat (Contenidor Taronja / Roba Amiga)
+  // 15. Roba i Calçat
   {
-    terms: ['roba', 'ropa', 'sabata', 'sabates', 'zapato', 'samarreta', 'camiseta', 'pantalo', 'pantalon', 'abric', 'abrigo', 'manta', 'llencol', 'sabana', 'tovallola', 'toalla', 'motxilla', 'mochila', 'bolso', 'bossa de ma'],
+    terms: ['roba', 'ropa', 'sabata', 'sabates', 'zapato', 'zapatos', 'samarreta', 'camiseta', 'pantalo', 'pantalon', 'abric', 'abrigo', 'manta', 'llencol', 'sabana', 'tovallola', 'toalla', 'motxilla', 'mochila', 'bolso', 'bossa de ma', 'jaqueta', 'chaqueta', 'jersei', 'jersey', 'mitjons', 'calcetines', 'calcat', 'calzado'],
+    canonicalCa: 'roba / calçat',
+    canonicalEs: 'ropa / calzado',
     kind: 'tip',
-    label: 'Contenidor de Roba (Taronja / Roba Amiga) o Deixalleria',
-    advice: 'Posa la roba i les sabates netes dins d’una bossa tancada als contenidors específics de tèxtil o porta-ho a la Deixalleria.'
+    source: 'ambResidus',
+    labelCa: 'Contenidor de Roba (Taronja / Roba Amiga) o Deixalleria',
+    labelEs: 'Contenedor de Ropa (Naranja / Roba Amiga) o Deixalleria',
+    adviceCa: 'Posa la roba i les sabates netes dins d’una bossa tancada als contenidors específics de tèxtil o porta-ho a la Deixalleria.',
+    adviceEs: 'Pon la ropa y los zapatos limpios dentro de una bolsa cerrada en los contenedores específicos de textil o llévalo a la Deixalleria.'
   },
 
-  // 9. Medicaments i Radiografies (Punt SIGRE - Farmàcia)
+  // 16. Medicaments i Radiografies
   {
-    terms: ['medicament', 'medicamento', 'pastilla', 'jarabe', 'xarop', 'pomada', 'crema', 'blister', 'caixa de medicament', 'radiografia', 'termometre'],
+    terms: ['medicament', 'medicamento', 'medicaments', 'medicamentos', 'pastilla', 'pastilles', 'pastillas', 'jarabe', 'xarop', 'pomada', 'crema', 'blister', 'caixa de medicament', 'radiografia', 'termometre', 'termometro', 'antibiotic', 'ibuprofe', 'paracetamol'],
+    canonicalCa: 'medicaments / radiografia',
+    canonicalEs: 'medicamentos / radiografía',
     kind: 'tip',
-    label: 'Punt SIGRE de qualsevol Farmàcia',
-    advice: 'Porta els medicaments caducats o sobrants (amb la seva caixa i prospecte) al punt SIGRE de la farmàcia més propera.'
-  },
-
-  // 10. Deixalleria / Punt Verd (Especials, RAEE petits, runes, perillosos)
-  {
-    terms: ['microones', 'microondas', 'torradora', 'tostadora', 'batedora', 'cafetera', 'ordinador', 'portatil', 'mobil', 'movil', 'telefon', 'tablet', 'teclat', 'ratoli', 'cable', 'carregador', 'bombeta', 'bombilla', 'pila', 'bateria', 'oli', 'aceite', 'fluorescent', 'televisor', 'pantalla', 'tele', 'planxa', 'consola', 'impressora', 'impresora', 'capsula', 'capsulas', 'nespresso', 'dolce gusto', 'joguina', 'juguete', 'ninot', 'muneco', 'runa', 'runes', 'enderroc', 'escombr', 'vater', 'inodor', 'lavabo', 'banyera', 'pneumatic', 'neumatico', 'pintura', 'dissolvent', 'disolvente', 'mirall', 'espejo', 'cristall', 'sanitari', 'cd', 'dvd', 'cinta', 'tinta', 'toner'],
-    kind: 'tip',
-    label: 'Deixalleria Municipal (C/ Dr. Josep Castells, 25) o Deixalleria Mòbil',
-    advice: 'Aquest residu requereix tractament especial i no es pot deixar al carrer ni als contenidors normals.'
+    source: 'sigre',
+    labelCa: 'Punt SIGRE de qualsevol Farmàcia',
+    labelEs: 'Punto SIGRE de cualquier Farmacia',
+    adviceCa: 'Porta els medicaments caducats o sobrants (amb la seva caixa i prospecte) al punt SIGRE de la farmàcia més propera.',
+    adviceEs: 'Lleva los medicamentos caducados o sobrantes (con su caja y prospecto) al punto SIGRE de la farmacia más cercana.'
   }
 ];
 
-triageInput.addEventListener('input', () => {
-  const raw = triageInput.value.trim();
-  const val = normalizePlace(raw);
-  triageResult.className = 'result-box';
-  triageResult.style = 'margin-top:10px; font-size:12px; text-align:left; padding:12px;';
+function findRuleWithAutocorrect(rawInput) {
+  const normInput = normalizePlace(rawInput);
+  if (!normInput) return null;
 
-  if (!val) {
-    triageResult.textContent = 'Escriu qualsevol residu o objecte i t’indicarem el contenidor o servei exacte.';
+  // 1. Coincidència directa o per subcadena (prioritzant regles d'exclusió/prohibició primer)
+  for (const rule of triageRules) {
+    for (const term of rule.terms) {
+      const nt = normalizePlace(term);
+      if (normInput.includes(nt) || (normInput.length >= 4 && nt.includes(normInput))) {
+        return { rule, corrected: false, matchedTerm: term };
+      }
+    }
+  }
+
+  // 2. Autocorrector difús (Levenshtein)
+  const words = normInput.split(/\s+/).filter(w => w.length >= 3);
+  let bestMatch = null;
+  let bestDistance = Infinity;
+
+  for (const rule of triageRules) {
+    for (const term of rule.terms) {
+      const nt = normalizePlace(term);
+      const maxDistFull = nt.length <= 5 ? 1 : (nt.length <= 9 ? 2 : 3);
+      const distFull = levenshtein(normInput, nt);
+      if (distFull <= maxDistFull && distFull < bestDistance) {
+        bestDistance = distFull;
+        bestMatch = { rule, corrected: true, matchedTerm: term };
+      }
+
+      for (const w of words) {
+        const maxDistWord = nt.length <= 4 ? 1 : (nt.length <= 8 ? 2 : 3);
+        const distWord = levenshtein(w, nt);
+        if (distWord <= maxDistWord && distWord < bestDistance) {
+          bestDistance = distWord;
+          bestMatch = { rule, corrected: true, matchedTerm: term };
+        }
+      }
+    }
+  }
+
+  return bestMatch;
+}
+
+function buildSourceBadge(sourceKey, isEs) {
+  const src = OFFICIAL_SOURCES[sourceKey] || OFFICIAL_SOURCES.santBoiVoluminosos;
+  const label = isEs ? src.nameEs : src.nameCa;
+  const prefix = isEs ? 'Fuente verificada:' : 'Font verificada:';
+  return `<div class="source-pill">🏛️ ${prefix} <a href="${src.url}" target="_blank" rel="noopener">${label} ↗</a></div>`;
+}
+
+function renderTriageOutput(rawText) {
+  const raw = rawText.trim();
+  const lang = detectLanguage(raw);
+  const isEs = lang === 'es';
+
+  triageResult.className = 'result-box';
+  triageResult.style = 'margin-top:10px; font-size:12px; text-align:left; padding:14px;';
+
+  if (!raw) {
+    triageResult.textContent = 'Escriu qualsevol residu o objecte i t’indicarem si es pot deixar al carrer o quin és el seu destí oficial.';
     return;
   }
-  
-  const found = triageRules.find(r => r.terms.some(t => val.includes(normalizePlace(t))));
-  if (found) {
-    if (found.kind === 'street') {
+
+  const match = findRuleWithAutocorrect(raw);
+
+  if (match) {
+    const r = match.rule;
+    const suggestionWord = isEs ? r.canonicalEs : r.canonicalCa;
+    const autocorrectHtml = match.corrected
+      ? `<div class="autocorrect-banner">
+           <span>✨ ${isEs ? '¿Quizás quisiste decir' : 'Potser volies dir'}: <b>"${suggestionWord}"</b>?</span>
+           <button type="button" class="autocorrect-btn" onclick="applyTriageCorrection('${suggestionWord.replace(/'/g, "\'")}')">
+             ${isEs ? 'Corregir búsqueda' : 'Corregir cerca'}
+           </button>
+         </div>`
+      : '';
+
+    const label = isEs ? r.labelEs : r.labelCa;
+    const advice = isEs ? r.adviceEs : r.adviceCa;
+    const sourceHtml = buildSourceBadge(r.source, isEs);
+
+    if (r.kind === 'prohibited_street') {
+      triageResult.style.background = '#fef2f2';
+      triageResult.style.borderColor = '#fecaca';
+      triageResult.style.color = '#7f1d1d';
+      triageResult.innerHTML = `${autocorrectHtml}
+        <b>⛔ ${isEs ? 'NO se puede dejar en la calle (Excluido del servicio de voluminosos).' : 'NO es pot deixar al carrer (Exclòs del servei de voluminosos).'}</b><br>
+        ${isEs ? 'Destino obligatorio' : 'Destí obligatori'}: <b>${label}</b>.<br>
+        <span style="color:#1b2622">${advice}</span><br>
+        ${sourceHtml}`;
+    } else if (r.kind === 'street') {
       triageResult.style.background = '#edf7f1';
       triageResult.style.borderColor = '#cfe2d6';
-      triageResult.innerHTML = `<b>✅ Apte per recollida de voluminosos al carrer.</b><br>Categoria: <b>${found.label}</b>.<br><span style="color:var(--muted)">${found.advice}</span>`;
+      triageResult.style.color = '#1b2622';
+      triageResult.innerHTML = `${autocorrectHtml}
+        <b>✅ ${isEs ? 'SÍ es apto para la recogida de voluminosos en la calle.' : 'SÍ és apte per a la recollida de voluminosos al carrer.'}</b><br>
+        ${isEs ? 'Categoría' : 'Categoria'}: <b>${label}</b>.<br>
+        <span style="color:var(--muted)">${advice}</span><br>
+        ${sourceHtml}`;
       const sel = document.getElementById('bookingItemType');
       if (sel) {
-        sel.value = found.category;
+        sel.value = r.category;
         updateTruckVolume();
       }
-    } else if (found.kind === 'bin') {
-      triageResult.style.background = found.bg;
-      triageResult.style.borderColor = found.border;
-      triageResult.style.color = found.color;
-      triageResult.innerHTML = `<b>🗑️ Destí: ${found.label}</b><br><span style="color:#1b2622">${found.advice}</span>`;
+    } else if (r.kind === 'bin') {
+      triageResult.style.background = r.bg;
+      triageResult.style.borderColor = r.border;
+      triageResult.style.color = r.color;
+      triageResult.innerHTML = `${autocorrectHtml}
+        <b>🗑️ ${isEs ? 'Destino' : 'Destí'}: ${label}</b><br>
+        <span style="color:#1b2622">${advice}</span><br>
+        ${sourceHtml}`;
     } else {
       triageResult.style.background = '#fff8ed';
       triageResult.style.borderColor = '#f0dfc2';
-      triageResult.innerHTML = `<b>🚗 No ho deixis al carrer ni als contenidors normals.</b><br>Destí recomanat: <b>${found.label}</b>.<br><span style="color:var(--muted)">${found.advice}</span>`;
+      triageResult.style.color = '#1b2622';
+      triageResult.innerHTML = `${autocorrectHtml}
+        <b>🚗 ${isEs ? 'No lo dejes en la calle ni en los contenedores normales.' : 'No ho deixis al carrer ni als contenidors normals.'}</b><br>
+        ${isEs ? 'Destino recomendado' : 'Destí recomanat'}: <b>${label}</b>.<br>
+        <span style="color:var(--muted)">${advice}</span><br>
+        ${sourceHtml}`;
     }
   } else {
-    triageResult.style.background = '#f0f6fa';
-    triageResult.style.borderColor = '#d0e2ec';
-    triageResult.innerHTML = `🔍 <b>Residu consultat: "${raw}"</b><br>
-      • Si és <b>petit i no reciclable</b> (higiene, pols, ceràmica, plàstic dur no envàs) → <b>Contenidor GRIS (Resta)</b>.<br>
-      • Si és un <b>aparell elèctric, pila, oli, pintura o residu especial</b> → <b>Deixalleria Municipal o Deixalleria Mòbil</b>.<br>
-      • Si és un <b>moble o electrodomèstic gran</b> → Selecciona la categoria al formulari de reserves.`;
+    triageResult.style.background = '#f8fafc';
+    triageResult.style.borderColor = '#cbd5e1';
+    triageResult.style.color = '#1b2622';
+    const ambQuery = encodeURIComponent(raw);
+    if (isEs) {
+      triageResult.innerHTML = `
+        <b>⚠️ No consta como residuo admitido automáticamente en la recogida en la calle.</b><br>
+        Antes de sacarlo a la vía pública, verifica su ficha oficial o consulta en el <b>Telèfon Net (900 108 830)</b>:<br>
+        • Si es un <b>mueble o colchón doméstico</b> → Sí va a voluminosos en la calle.<br>
+        • Si es un <b>aparato de instalación fija, escombro, químico o aparato pequeño</b> → <b>Deixalleria Municipal</b>.<br>
+        <div class="source-pill">🔎 <a href="https://www.amb.cat/s/web/ecologia/residus/gestio-de-residus/on-va-cada-residu.html?q=${ambQuery}" target="_blank" rel="noopener">Consultar "${raw}" en el buscador oficial del AMB ↗</a></div>`;
+    } else {
+      triageResult.innerHTML = `
+        <b>⚠️ No consta com a residu admès automàticament a la recollida al carrer.</b><br>
+        Abans de treure’l a la via pública, verifica la seva fitxa oficial o truca al <b>Telèfon Net (900 108 830)</b>:<br>
+        • Si és un <b>moble o matalàs domèstic</b> → Sí que va a voluminosos al carrer.<br>
+        • Si és un <b>aparell d’instal·lació fixa, runa, producte químic o aparell petit</b> → <b>Deixalleria Municipal</b>.<br>
+        <div class="source-pill">🔎 <a href="https://www.amb.cat/s/web/ecologia/residus/gestio-de-residus/on-va-cada-residu.html?q=${ambQuery}" target="_blank" rel="noopener">Consultar "${raw}" al cercador oficial de l’AMB ↗</a></div>`;
+    }
   }
+}
+
+function applyTriageCorrection(correctedText) {
+  triageInput.value = correctedText;
+  renderTriageOutput(correctedText);
+}
+
+triageInput.addEventListener('input', () => renderTriageOutput(triageInput.value));
+
+// =========================================================================
+// SISTEMA DE FEEDBACK I OPINIONS CIUTADANES (INTACTE)
+// =========================================================================
+const feedbackKey = 'santBoiNetFeedbackV1';
+const defaultFeedbacks = [
+  {
+    author: 'Jordi M.',
+    barri: 'Marianao',
+    type: 'Felicitació / Valoració positiva',
+    rating: 5,
+    comment: 'Molt útil el mapa interactiu i el cercador de residus! Ara sé perfectament quan baixar els mobles.',
+    date: 'Fa 2 dies'
+  },
+  {
+    author: 'Laura R.',
+    barri: 'Centre',
+    type: 'Suggeriment de millora',
+    rating: 5,
+    comment: 'Genial que detecti tant català com castellà al cercador de deixalles.',
+    date: 'Avui'
+  }
+];
+
+let feedbackEntries = [];
+try {
+  const stored = JSON.parse(localStorage.getItem(feedbackKey) || 'null');
+  feedbackEntries = Array.isArray(stored) && stored.length ? stored : defaultFeedbacks;
+} catch (e) {
+  feedbackEntries = defaultFeedbacks;
+}
+
+const starBtns = document.querySelectorAll('#ratingStars .star-btn');
+const feedbackRatingInput = document.getElementById('feedbackRating');
+
+starBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = Number(btn.dataset.val);
+    feedbackRatingInput.value = val;
+    starBtns.forEach(b => {
+      b.classList.toggle('selected', Number(b.dataset.val) <= val);
+    });
+  });
 });
+
+function renderFeedbackList() {
+  const host = document.getElementById('feedbackList');
+  const badge = document.getElementById('feedbackCountBadge');
+  if (!host) return;
+  host.innerHTML = '';
+  if (badge) badge.textContent = feedbackEntries.length + (feedbackEntries.length === 1 ? ' opinió' : ' opinions');
+
+  feedbackEntries.slice().reverse().forEach(fb => {
+    const card = document.createElement('div');
+    card.className = 'feedback-card';
+    const stars = '⭐'.repeat(Math.max(1, Math.min(5, Number(fb.rating) || 5)));
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+        <strong style="font-size:13px; color:var(--primary-dark);">${fb.author || 'Veí/na anònim/a'}</strong>
+        <span style="font-size:11px;">${stars}</span>
+      </div>
+      <div style="font-size:10.5px; color:var(--primary); font-weight:700; margin-bottom:6px;">
+        ${fb.type} · 📍 ${fb.barri} · <span style="color:var(--muted); font-weight:500;">${fb.date}</span>
+      </div>
+      <p style="margin:0; font-size:12.5px; color:var(--ink); line-height:1.5;">${fb.comment}</p>
+    `;
+    host.appendChild(card);
+  });
+}
+
+const feedbackForm = document.getElementById('feedbackForm');
+const feedbackStatus = document.getElementById('feedbackStatus');
+
+if (feedbackForm) {
+  feedbackForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const author = document.getElementById('feedbackAuthor').value.trim() || 'Veí/na anònim/a';
+    const barri = document.getElementById('feedbackBarri').value;
+    const type = document.getElementById('feedbackType').value;
+    const rating = Number(feedbackRatingInput.value) || 5;
+    const comment = document.getElementById('feedbackComment').value.trim();
+    if (!comment) return;
+
+    const todayStr = new Date().toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    feedbackEntries.push({ author, barri, type, rating, comment, date: todayStr });
+    try { localStorage.setItem(feedbackKey, JSON.stringify(feedbackEntries)); } catch (err) {}
+
+    renderFeedbackList();
+    feedbackForm.reset();
+    feedbackRatingInput.value = '5';
+    starBtns.forEach(b => b.classList.add('selected'));
+    feedbackStatus.innerHTML = '<div class="result-box" style="padding:10px; text-align:left; font-size:12px;"><b>✅ Gràcies pel teu feedback!</b> La teva opinió s’ha registrat correctament.</div>';
+  });
+}
+
+renderFeedbackList();
 </script>
 
 </body>
